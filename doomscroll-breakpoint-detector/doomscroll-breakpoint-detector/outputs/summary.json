@@ -1,0 +1,116 @@
+{
+  "data": "data/doomscroll_dataset.csv (SYNTHETIC stand-in, seed 20260129; see docs/DATA_CARD.md)",
+  "audit": {
+    "n_rows": 6000,
+    "n_cols": 14,
+    "columns": [
+      "session_id",
+      "user_id",
+      "age",
+      "app",
+      "app_category",
+      "day_of_week",
+      "start_hour",
+      "is_late_night",
+      "session_duration_min",
+      "scroll_events_per_min",
+      "avg_scroll_speed_px_s",
+      "avg_pause_between_scrolls_s",
+      "scroll_rate_trend",
+      "sessions_today"
+    ],
+    "dtypes": {
+      "session_id": "str",
+      "user_id": "str",
+      "age": "int64",
+      "app": "str",
+      "app_category": "str",
+      "day_of_week": "str",
+      "start_hour": "int64",
+      "is_late_night": "int64",
+      "session_duration_min": "int64",
+      "scroll_events_per_min": "float64",
+      "avg_scroll_speed_px_s": "float64",
+      "avg_pause_between_scrolls_s": "float64",
+      "scroll_rate_trend": "float64",
+      "sessions_today": "int64"
+    },
+    "missing_cells": 0,
+    "duplicate_rows": 0,
+    "session_id_unique": true,
+    "n_users": 300,
+    "n_apps": 12,
+    "n_categories": 6,
+    "rows_per_user_min": 7,
+    "rows_per_user_max": 37,
+    "rows_per_user_mean": 20.0,
+    "sessions_per_category": {
+      "social": 1978,
+      "short_video": 1486,
+      "news": 1009,
+      "browser": 529,
+      "productivity": 517,
+      "messaging": 481
+    }
+  },
+  "duration": {
+    "mean": 21.3625,
+    "std": 19.58085788253167,
+    "median": 14.0,
+    "p75": 32.0,
+    "p90": 51.0,
+    "p95": 61.0,
+    "min": 1.0,
+    "max": 116.0
+  },
+  "late_night": {
+    "n": 873,
+    "share": 0.1455,
+    "mean_late": 28.123711340206185,
+    "median_late": 20.0,
+    "mean_other": 20.211234640140432,
+    "median_other": 13.0,
+    "mean_diff": 7.912476700065753
+  },
+  "readiness": {
+    "checks": {
+      "has_binary_target_label": false,
+      "has_declared_stopping_intention": false,
+      "has_video_level_features": false
+    },
+    "target_columns_found": [],
+    "intent_columns_found": [],
+    "video_columns_found": [],
+    "leaky_for_pre_play": [
+      "session_duration_min",
+      "scroll_events_per_min",
+      "avg_scroll_speed_px_s",
+      "avg_pause_between_scrolls_s",
+      "scroll_rate_trend"
+    ],
+    "usable_pre_play_context": [
+      "age",
+      "app",
+      "app_category",
+      "day_of_week",
+      "start_hour",
+      "is_late_night",
+      "sessions_today"
+    ],
+    "repeated_users": true,
+    "ready_for_supervised_pre_play_model": false,
+    "verdict": "NOT READY: no supervised pre-play classifier can be validly trained on this file. This is a data-readiness finding, not a model failure.",
+    "next_data_collection_steps": [
+      "Unit of analysis = user-video impression (not session).",
+      "Record a stopping intention (planned stop time/duration) BEFORE the session starts.",
+      "Log video_id and the timestamp each video is presented; log the actual exit time.",
+      "Define the label up front: y=1 if the user continues past the declared stop after this video (fixed grace interval + attribution rule), else y=0.",
+      "Add pre-play content features: duration, cut density, shot length, scene changes, motion, audio energy, speech rate, speech/music flags, transcript/caption cues, open-loop flags.",
+      "Evaluate with GroupKFold (unseen users) and, separately, a chronological within-user split."
+    ]
+  },
+  "paper_comparison": {
+    "n_metrics": 56,
+    "n_within_tolerance": 56
+  }
+}

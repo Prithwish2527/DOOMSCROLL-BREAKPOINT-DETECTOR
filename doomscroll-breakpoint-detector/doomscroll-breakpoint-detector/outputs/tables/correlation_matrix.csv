@@ -1,0 +1,6 @@
+,session_duration_min,scroll_events_per_min,avg_scroll_speed_px_s,avg_pause_between_scrolls_s,scroll_rate_trend
+session_duration_min,1.0,0.538,0.757,-0.731,0.692
+scroll_events_per_min,0.538,1.0,0.618,-0.599,0.628
+avg_scroll_speed_px_s,0.757,0.618,1.0,-0.83,0.72
+avg_pause_between_scrolls_s,-0.731,-0.599,-0.83,1.0,-0.7
+scroll_rate_trend,0.692,0.628,0.72,-0.7,1.0

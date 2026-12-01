@@ -1,0 +1,7 @@
+app_category,sessions,mean_duration_min,median_duration_min,q1_duration_min,q3_duration_min,mean_scrolls_per_min
+short_video,1486,25.43,16.0,9.0,38.0,17.15
+social,1978,22.17,15.0,8.0,34.0,16.58
+news,1009,23.06,15.0,8.0,35.0,16.73
+browser,529,15.04,12.0,7.0,17.0,15.08
+productivity,517,14.91,10.0,5.0,17.0,15.28
+messaging,481,15.8,11.0,6.0,18.0,5.52

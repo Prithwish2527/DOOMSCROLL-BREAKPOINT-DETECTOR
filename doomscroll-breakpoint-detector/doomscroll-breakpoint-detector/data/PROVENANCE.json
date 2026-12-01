@@ -1,0 +1,8 @@
+{
+  "file": "doomscroll_dataset.csv",
+  "sha256": "9e4e4dbfe589ac71f1d9b6219a908f1b6f0df06bb1ac533f66b08fa3b1ea9466",
+  "synthetic": true,
+  "generator": "doomscroll.generate",
+  "seed": 20260129,
+  "note": "Synthetic stand-in calibrated to the statistics reported in the paper."
+}

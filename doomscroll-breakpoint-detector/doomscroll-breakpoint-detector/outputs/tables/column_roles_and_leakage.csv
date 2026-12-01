@@ -1,0 +1,15 @@
+column,role,available_pre_play,note
+session_id,identifier,False,Record key; never a predictor.
+user_id,identifier,False,"Use as the grouping key for GroupKFold, not as a feature."
+age,demographic context,True,"Present before playback, but justify use and audit fairness."
+app,app context,True,Known before playback.
+app_category,app context,True,Known before playback.
+day_of_week,temporal context,True,Known before playback.
+start_hour,temporal context,True,Known before playback.
+is_late_night,temporal context,True,Derivation undocumented in the paper.
+session_duration_min,in-session / outcome-like,False,Only known when the session ends: leaks the outcome.
+scroll_events_per_min,in-session behaviour,False,Measured during the session.
+avg_scroll_speed_px_s,in-session behaviour,False,Measured during the session.
+avg_pause_between_scrolls_s,in-session behaviour,False,Measured during the session.
+scroll_rate_trend,in-session behaviour,False,Computed over the session.
+sessions_today,usage context,True,Usable only if it counts sessions *before* this one.
